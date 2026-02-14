@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
 import { Plus, Shield, Users, Key, Activity } from "lucide-react";
-import { AppSidebar } from "@/components/layout/AppSidebar";
-import { Header } from "@/components/layout/Header";
-import { StatsCard } from "@/components/dashboard/StatsCard";
-import { RoleCard } from "@/components/dashboard/RoleCard";
-import { PermissionsTable } from "@/components/dashboard/PermissionsTable";
-import { RecentActivity } from "@/components/dashboard/RecentActivity";
-import { Button } from "@/components/ui/button";
+import { AppSidebar } from "../components/layout/AppSidebar";
+import { Header } from "../components/layout/Header";
+import { StatsCard } from "../components/dashboard/StatsCard";
+
+import { RoleCard } from "../components/dashboard/RoleCard";
+import { PermissionsTable } from "../components/dashboard/PermissionsTable";
+import { RecentActivity } from "../components/dashboard/RecentActivity";
+import { Button } from "../components/ui/button";
 
 const roles = [
   {
@@ -43,18 +44,15 @@ const Index = () => {
   return (
     <div className="flex min-h-screen w-full bg-background">
       <AppSidebar />
-      
+
       <div className="flex-1 flex flex-col min-w-0">
-        <Header 
-          title="Dashboard" 
-          description="Gestión de roles y permisos" 
-        />
-        
+        <Header title="Dashboard" description="Gestión de roles y permisos" />
+
         <main className="flex-1 p-6 overflow-auto">
           {/* Background glow effect */}
           <div className="fixed top-0 left-1/3 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
           <div className="fixed bottom-0 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
-          
+
           <div className="relative max-w-7xl mx-auto space-y-8">
             {/* Stats Grid */}
             <section>
@@ -100,7 +98,9 @@ const Index = () => {
             <section>
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-lg font-semibold text-foreground">Roles del Sistema</h2>
+                  <h2 className="text-lg font-semibold text-foreground">
+                    Roles del Sistema
+                  </h2>
                   <p className="text-sm text-muted-foreground">
                     Gestiona los roles y sus permisos asociados
                   </p>
@@ -110,7 +110,7 @@ const Index = () => {
                   Nuevo Rol
                 </Button>
               </div>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 {roles.map((role, index) => (
                   <RoleCard key={role.name} {...role} delay={0.1 * index} />

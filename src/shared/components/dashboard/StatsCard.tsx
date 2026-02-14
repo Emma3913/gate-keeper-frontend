@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { LucideIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/app/lib/utils";
 
 interface StatsCardProps {
   title: string;
@@ -44,7 +44,7 @@ export function StatsCard({
       className={cn(
         "relative overflow-hidden rounded-xl border border-border/50 p-6",
         "bg-gradient-to-br",
-        variants[variant]
+        variants[variant],
       )}
     >
       <div className="flex items-start justify-between">
@@ -59,10 +59,11 @@ export function StatsCard({
               <span
                 className={cn(
                   "font-medium",
-                  trend.isPositive ? "text-success" : "text-destructive"
+                  trend.isPositive ? "text-success" : "text-destructive",
                 )}
               >
-                {trend.isPositive ? "+" : "-"}{trend.value}%
+                {trend.isPositive ? "+" : "-"}
+                {trend.value}%
               </span>
               <span className="text-muted-foreground">vs mes anterior</span>
             </div>
@@ -72,7 +73,7 @@ export function StatsCard({
           <Icon className="w-6 h-6" />
         </div>
       </div>
-      
+
       {/* Decorative gradient */}
       <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full blur-2xl" />
     </motion.div>

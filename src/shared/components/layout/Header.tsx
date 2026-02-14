@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Bell, Search, User } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { Input } from "@/shared/components/ui/input";
+import { Button } from "@/shared/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,8 +9,12 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+} from "@/shared/components/ui/dropdown-menu";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/shared/components/ui/avatar";
 
 interface HeaderProps {
   title: string;
@@ -70,13 +74,20 @@ export function Header({ title, description }: HeaderProps) {
                 </span>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56 bg-popover border-border">
-              <DropdownMenuLabel className="text-foreground">Mi Cuenta</DropdownMenuLabel>
+            <DropdownMenuContent
+              align="end"
+              className="w-56 bg-popover border-border"
+            >
+              <DropdownMenuLabel className="text-foreground">
+                Mi Cuenta
+              </DropdownMenuLabel>
               <DropdownMenuSeparator className="bg-border" />
               <DropdownMenuItem className="cursor-pointer">
                 <User className="w-4 h-4 mr-2" /> Perfil
               </DropdownMenuItem>
-              <DropdownMenuItem className="cursor-pointer">Configuración</DropdownMenuItem>
+              <DropdownMenuItem className="cursor-pointer">
+                Configuración
+              </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-border" />
               <DropdownMenuItem className="cursor-pointer text-destructive">
                 Cerrar sesión

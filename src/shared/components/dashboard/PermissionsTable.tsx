@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Check, X, Key } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
+import { cn } from "@/app/lib/utils";
+
 import {
   Table,
   TableBody,
@@ -9,7 +9,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "@/shared/components/ui/table";
+import { Badge } from "../ui/badge";
 
 interface Permission {
   id: string;
@@ -96,7 +97,9 @@ export function PermissionsTable() {
             <Key className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h3 className="font-semibold text-foreground">Matriz de Permisos</h3>
+            <h3 className="font-semibold text-foreground">
+              Matriz de Permisos
+            </h3>
             <p className="text-sm text-muted-foreground">
               Permisos asignados por rol
             </p>
@@ -108,10 +111,17 @@ export function PermissionsTable() {
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-transparent border-border/50">
-              <TableHead className="text-muted-foreground font-medium">Permiso</TableHead>
-              <TableHead className="text-muted-foreground font-medium">Módulo</TableHead>
+              <TableHead className="text-muted-foreground font-medium">
+                Permiso
+              </TableHead>
+              <TableHead className="text-muted-foreground font-medium">
+                Módulo
+              </TableHead>
               {roleColumns.map((role) => (
-                <TableHead key={role.key} className={cn("text-center font-medium", role.color)}>
+                <TableHead
+                  key={role.key}
+                  className={cn("text-center font-medium", role.color)}
+                >
                   {role.label}
                 </TableHead>
               ))}
@@ -137,7 +147,10 @@ export function PermissionsTable() {
                   </div>
                 </TableCell>
                 <TableCell>
-                  <Badge variant="outline" className={cn("text-xs", moduleColors[permission.module])}>
+                  <Badge
+                    variant="outline"
+                    className={cn("text-xs", moduleColors[permission.module])}
+                  >
                     {permission.module}
                   </Badge>
                 </TableCell>

@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
 import { Shield, Users, MoreVertical, Edit, Trash2 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/app/lib/utils";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Badge } from "@/components/ui/badge";
+} from "@/shared/components/ui/dropdown-menu";
+import { Badge } from "@/shared/components/ui/badge";
 
 interface RoleCardProps {
   name: string;
@@ -70,7 +70,7 @@ export function RoleCard({
       className={cn(
         "group relative rounded-xl border p-5 transition-all duration-300",
         "bg-card hover:border-primary/50",
-        colors.border
+        colors.border,
       )}
     >
       {/* Header */}
@@ -107,7 +107,10 @@ export function RoleCard({
           <Users className="w-3 h-3" />
           {usersCount} usuarios
         </Badge>
-        <Badge variant="outline" className="gap-1.5 bg-secondary/50 text-muted-foreground border-border">
+        <Badge
+          variant="outline"
+          className="gap-1.5 bg-secondary/50 text-muted-foreground border-border"
+        >
           {permissionsCount} permisos
         </Badge>
       </div>

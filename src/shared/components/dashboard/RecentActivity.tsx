@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Activity, UserPlus, Shield, Key, Settings } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/app/lib/utils";
 
 interface ActivityItem {
   id: string;
@@ -75,7 +75,9 @@ export function RecentActivity() {
             <Activity className="w-5 h-5 text-accent" />
           </div>
           <div>
-            <h3 className="font-semibold text-foreground">Actividad Reciente</h3>
+            <h3 className="font-semibold text-foreground">
+              Actividad Reciente
+            </h3>
             <p className="text-sm text-muted-foreground">
               Últimas acciones del sistema
             </p>
@@ -103,10 +105,17 @@ export function RecentActivity() {
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-foreground">
                     <span className="font-medium">{activity.user}</span>
-                    <span className="text-muted-foreground"> {activity.action} </span>
-                    <span className="font-medium text-primary">{activity.target}</span>
+                    <span className="text-muted-foreground">
+                      {" "}
+                      {activity.action}{" "}
+                    </span>
+                    <span className="font-medium text-primary">
+                      {activity.target}
+                    </span>
                   </p>
-                  <p className="text-xs text-muted-foreground mt-1">{activity.time}</p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {activity.time}
+                  </p>
                 </div>
               </div>
             </motion.div>
