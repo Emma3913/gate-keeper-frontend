@@ -13,9 +13,10 @@ import {
   Sparkles,
 } from "lucide-react";
 import { cn } from "@/app/lib/utils";
+import GateKeeperLogo from "../../assets/img/gate-keeper-logo.png";
 
 const menuItems = [
-  { title: "Dashboard", url: "/", icon: LayoutDashboard },
+  { title: "Inicio", url: "/", icon: LayoutDashboard },
   { title: "Roles", url: "/roles", icon: Shield },
   { title: "Permisos", url: "/permissions", icon: Key },
   { title: "Usuarios", url: "/users", icon: Users },
@@ -40,7 +41,7 @@ export function AppSidebar() {
           animate={{ justifyContent: collapsed ? "center" : "flex-start" }}
         >
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shrink-0">
-            <Sparkles className="w-5 h-5 text-primary-foreground" />
+            <img src={GateKeeperLogo} alt="gate-keeper-logo" />
           </div>
           <AnimatePresence>
             {!collapsed && (
@@ -50,7 +51,9 @@ export function AppSidebar() {
                 exit={{ opacity: 0, x: -10 }}
                 transition={{ duration: 0.2 }}
               >
-                <h1 className="font-bold text-lg text-foreground">RBAC</h1>
+                <h1 className="font-bold text-lg text-foreground">
+                  GateKeeper - RBAC
+                </h1>
                 <p className="text-xs text-muted-foreground">
                   Control de Acceso
                 </p>
